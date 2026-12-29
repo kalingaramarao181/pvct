@@ -1,0 +1,1 @@
+export default function PVCTLogo({ compact = false }) { return <div className={`pvct-logo ${compact ? 'compact' : ''}`}><img className="logo-mark" src="/pvct-logo.png" alt="PVCT cricket emblem" />{!compact && <span><strong>PVCT</strong><small>Palagara Village Cricket Tournament</small></span>}</div>; }

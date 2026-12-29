@@ -1,0 +1,25 @@
+{
+  "short_name": "PVCT",
+  "name": "PVCT | Palagara Village Cricket Tournament",
+  "icons": [
+    {
+      "src": "favicon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "logo192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "logo512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#102b2b",
+  "background_color": "#f5f8f5"
+}

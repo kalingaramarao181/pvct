@@ -1,0 +1,7 @@
+{
+  "name": "pvct/core-api",
+  "description": "PVCT Core PHP REST API",
+  "type": "project",
+  "require": { "php": ">=8.0", "ext-pdo": "*", "ext-pdo_mysql": "*" },
+  "autoload": { "files": ["utils/response.php", "utils/request.php"] }
+}

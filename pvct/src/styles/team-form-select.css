@@ -1,0 +1,2 @@
+.team-form select{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;background:#fbfdfb;color:var(--ink);font:inherit;font-size:12px;outline:0}
+.team-form select:focus{border-color:var(--green);box-shadow:0 0 0 3px #1d6b4a14;background:#fff}

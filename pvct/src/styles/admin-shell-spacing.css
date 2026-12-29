@@ -1,0 +1,8 @@
+/* Shared admin shell rhythm: keep every resource and detail page close to the header/sidebar while preserving breathing room inside panels. */
+.admin-content,.detail-content{padding:22px 28px 42px;max-width:none}
+.admin-content>.resource-panel{max-width:1500px}
+.detail-content{max-width:1500px}
+.admin-content .panel-heading{margin-bottom:14px}
+.admin-content .resource-panel{min-height:0}
+@media(max-width:900px){.admin-content,.detail-content{padding:18px 20px 34px}}
+@media(max-width:520px){.admin-content,.detail-content{padding:15px 14px 28px}}

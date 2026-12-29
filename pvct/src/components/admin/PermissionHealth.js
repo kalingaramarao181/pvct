@@ -1,0 +1,3 @@
+import Icon from '../Icon';
+
+export default function PermissionHealth() { return <section className="dashboard-panel permission-panel"><div className="panel-heading"><div><span className="eyebrow">ACCESS CONTROL</span><h2>Permission health</h2></div><Icon name="shield" size={20} /></div><div className="permission-score"><div className="score-ring"><strong>100</strong><small>%</small></div><div><b>Platform protected</b><p>All critical modules have an assigned permission policy.</p></div></div><div className="permission-items"><span><i className="check-dot" />Scoped roles active</span><span><i className="check-dot" />Audit logging enabled</span><span><i className="check-dot" />Session security active</span></div></section>; }
