@@ -20,6 +20,9 @@ function pvct_env(string $key, string $fallback = ''): string
     return $value === false ? $fallback : $value;
 }
 
+$configuredOrigins = array_filter(array_map('trim', explode(',', pvct_env('PVCT_ALLOWED_ORIGINS', 'http://localhost:3000,http://localhost'))));
+$trustedFrontendOrigins = ['https://pvct.vercel.app', 'https://pvct.srtechcreators.in'];
+
 return [
     'name' => 'PVCT API',
     'environment' => pvct_env('PVCT_ENV', 'local'),
@@ -31,7 +34,7 @@ return [
         'user' => pvct_env('PVCT_DB_USER', 'root'),
         'password' => pvct_env('PVCT_DB_PASSWORD', ''),
     ],
-    'cors_origins' => array_filter(array_map('trim', explode(',', pvct_env('PVCT_ALLOWED_ORIGINS', 'http://localhost:3000,http://localhost')))),
+    'cors_origins' => array_values(array_unique(array_merge($configuredOrigins, $trustedFrontendOrigins))),
     'session_minutes' => (int) pvct_env('PVCT_SESSION_MINUTES', '120'),
     'refresh_days' => (int) pvct_env('PVCT_REFRESH_DAYS', '30'),
 ];
