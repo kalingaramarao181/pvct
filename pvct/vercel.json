@@ -2,6 +2,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "build",
   "rewrites": [
+    { "source": "/api/:path*", "destination": "http://pvct.beedatatech.com/index.php/api/v1/:path*" },
     { "source": "/dashboard/:path*", "destination": "/index.html" },
     { "source": "/register/:path*", "destination": "/index.html" },
     { "source": "/matches/:path*", "destination": "/index.html" },
