@@ -27,8 +27,10 @@ require_once __DIR__.'/middleware/AuthMiddleware.php';
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 $origin=$_SERVER['HTTP_ORIGIN']??'';
-if($origin&&in_array($origin,$config['cors_origins'],true)){header('Access-Control-Allow-Origin: '.$origin);header('Vary: Origin');}
-header('Access-Control-Allow-Headers: Content-Type, Accept, Authorization, X-Expected-Version, Idempotency-Key');
+$requestedHeaders=strtolower($_SERVER['HTTP_ACCESS_CONTROL_REQUEST_HEADERS']??'');
+$mobileOrigin=$origin==='null'&&(($_SERVER['HTTP_X_PVCT_MOBILE']??'')==='1'||str_contains($requestedHeaders,'x-pvct-mobile'));
+if($origin&&($mobileOrigin||in_array($origin,$config['cors_origins'],true))){header('Access-Control-Allow-Origin: '.$origin);header('Vary: Origin');}
+header('Access-Control-Allow-Headers: Content-Type, Accept, Authorization, X-Expected-Version, Idempotency-Key, X-PVCT-Mobile');
 header('Access-Control-Allow-Methods: GET, POST, PUT, PATCH, DELETE, OPTIONS');
 if(pvct_method()==='OPTIONS'){http_response_code(204);exit;}
 

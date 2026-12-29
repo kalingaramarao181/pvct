@@ -1,0 +1,8 @@
+.gradle-pvct/
+.maven-local/
+android-app/manual-build/
+android-app/.gradle/
+pvct/android-app/
+pvct/build/
+pvct/node_modules/
+backend/.env

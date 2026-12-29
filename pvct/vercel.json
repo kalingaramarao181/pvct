@@ -1,0 +1,10 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "build",
+  "rewrites": [
+    { "source": "/dashboard/:path*", "destination": "/index.html" },
+    { "source": "/register/:path*", "destination": "/index.html" },
+    { "source": "/matches/:path*", "destination": "/index.html" },
+    { "source": "/login", "destination": "/index.html" }
+  ]
+}

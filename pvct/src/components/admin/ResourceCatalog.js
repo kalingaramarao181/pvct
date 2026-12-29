@@ -1,12 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { archiveResource, createResource, getResources, updateResource } from '../../api/resources';
 
 const empty = { resource_key: '', display_name_en: '', display_name_te: '', icon: 'grid', route: '', component_key: '', resource_type: 'PAGE', sort_order: 0 };
 
 export default function ResourceCatalog({ token }) {
   const [rows, setRows] = useState([]); const [form, setForm] = useState(empty); const [editing, setEditing] = useState(null); const [showForm, setShowForm] = useState(false); const [loading, setLoading] = useState(true); const [error, setError] = useState(''); const [notice, setNotice] = useState('');
-  const load = () => { setLoading(true); setError(''); getResources(token).then(setRows).catch(e => setError(e.message)).finally(() => setLoading(false)); };
-  useEffect(() => { load(); }, [token]);
+  const load = useCallback(() => { setLoading(true); setError(''); getResources(token).then(setRows).catch(e => setError(e.message)).finally(() => setLoading(false)); }, [token]);
+  useEffect(() => { load(); }, [load]);
   const change = event => setForm(current => ({ ...current, [event.target.name]: event.target.value }));
   const openCreate = () => { setEditing(null); setForm(empty); setShowForm(true); setError(''); };
   const openEdit = row => { setEditing(row.id); setForm({ resource_key: row.resource_key, display_name_en: row.display_name_en, display_name_te: row.display_name_te || '', icon: row.icon || '', route: row.route || '', component_key: row.component_key || '', resource_type: row.resource_type || 'PAGE', sort_order: row.sort_order || 0 }); setShowForm(true); setError(''); };
